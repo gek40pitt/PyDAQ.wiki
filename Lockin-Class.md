@@ -65,4 +65,82 @@ Enter a string for the question you would like to ask the device you are connect
 
      >>> Stanford_Research_Systems,SR830,s/n49188,ver1.07 
 
-     
+## freq(f)
+Set the frequency of the lockin amplifier in Hz.
+
+### f:
+Value for the frequency of the lockin amplifier in Hz.
+
+### Example:
+     import PyDAQ as DAQ
+     DAQ.Lockin.freq(500) #set the lockin to 500Hz
+
+## time_constant(time)
+Set the time constant of the lockin anywhere from 1 msec to 30 ksec. Although these values may change with different lockin amplifiers.
+
+### time:
+Value for time constant in seconds.
+
+### Example:
+     import PyDAQ as DAQ
+     DAQ.Lockin.time_constant(5) #set the lockin to 5 seconds
+
+## sensitivity(V_sensitivity)
+Set the voltage sensitivity of your measurement in volts. Generally, the measurement range is anywhere from 1V to 1nV.
+
+### V_sensitivity:
+Value for voltage sensitivity in volts
+
+### Example:
+     import PyDAQ as DAQ
+     DAQ.Lockin.sensitivity(0.52) #set the sensitivity of lockin to 0.5 to 1 volt measurement range.
+
+## harm(harm)
+Set the harmonic of your measurement.
+
+### Example:
+     import PyDAQ as DAQ
+     DAQ.Lockin.harm(1) #set to the 1st harmonic.
+
+## AC_DC(current_mod)
+Set the lockin to measure an AC or DC voltage.
+
+### current_mod:
+Set the lockin to measure an AC or DC voltage. The options are 'AC' or 'DC'.
+
+### Example:
+     import PyDAQ as DAQ
+     DAQ.Lockin.AC_DC('AC') #set measurement to AC.
+
+## Filter(filt)
+Set the filter slope of the lockin.
+
+### filt:
+Set the filter slope in dB. The options are 6, 12, 18, or 24.
+
+### Example:
+     import PyDAQ as DAQ
+     DAQ.Lockin.Filter(18) #set the filter to 18dB.
+
+## shield(shield)
+Set your measurement to either a floating point measurement or a grounded measurement.
+
+### shield:
+The options are 'FLOAT' or 'GROUND'.
+
+### Example:
+     import PyDAQ as DAQ
+     DAQ.Lockin.shield('FLOAT') #set the filter to floating point measurement.
+## current(current)
+Set the current range to 1 micro_Amp or 10 nA
+
+### current:
+options are: 
+* x=0 ----> 1 micro_Amp
+* x=1 -----> 10 nA
+ 
+### Example:
+     import PyDAQ as DAQ
+     DAQ.Lockin.current(0) #set current range to 1 micro_Amp.
+
+## source(ext_input,ext_trig,source,amp,offset)
