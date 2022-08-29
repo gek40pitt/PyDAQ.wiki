@@ -53,3 +53,16 @@ Set the amplitude of your sin wave in mV.
      import PyDAQ as DAQ
      DAQ.Lockin.sinout(50) #This will set the amplitude of wave to 50mV
 
+## Query(quest)
+This will read and then write to the device you would like to connect to. There are a few commands you can place in this query command but the most common is '*IDN?'. To see the other avable commands please refer to the pyvisa package documentation
+
+### quest:
+Enter a string for the question you would like to ask the device you are connected to
+
+### Example:
+     import PyDAQ as DAQ
+     DAQ.Lockin.Query('*IDN?')
+
+     >>> Stanford_Research_Systems,SR830,s/n49188,ver1.07 
+
+     
